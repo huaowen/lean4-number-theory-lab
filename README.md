@@ -34,7 +34,7 @@ Requires [elan](https://github.com/leanprover/elan). The toolchain version is
 pinned in `lean-toolchain`.
 
 ```bash
-lake exe cache get
+lake exe cache get   # fetch Mathlib oleans, otherwise the first build takes hours
 lake build
 ```
 
@@ -62,18 +62,18 @@ The loop is deliberately boring:
 
 ```
 natural-language statement
-        |
-        v
-  Lean `theorem` header          <- model drafts, elaborated by Lean
-        |
-        v
-  tactic block                   <- model drafts
-        |
-        v
-  lake env lean                  <- compiler, exit code is the reward
-        |
-        +-- success -> record attempt count and token cost
-        +-- failure -> feed the error message and goal state back, retry
+        │
+        ▼
+  Lean `theorem` header          ← model drafts, elaborated by Lean
+        │
+        ▼
+  tactic block                   ← model drafts
+        │
+        ▼
+  lake env lean                  ← compiler, exit code is the reward
+        │
+        ├── success → record attempt count and token cost
+        └── failure → feed the error message and goal state back, retry
 ```
 
 Nothing is accepted on the model's say-so. A target counts as solved only when
@@ -97,7 +97,7 @@ model, not human edits.
 
 - Congruence layer is closed; keep it as a regression baseline.
 - Finish the finite-field layer (unit group order, Fermat).
-- Cyclicity of `(ZMod p)^` and existence of primitive roots.
+- Cyclicity of `(ZMod p)ˣ` and existence of primitive roots.
 - Gauss's lemma, then quadratic reciprocity by the elementary route.
 - Re-run the whole list under two ablations: no Mathlib retrieval, no error
   feedback.
